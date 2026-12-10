@@ -13,18 +13,22 @@ from backend.app.database import get_target, save_target, save_alert, update_cam
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("CV-Engine")
 
-# Load YOLOv8 if available
+# Load YOLOv8 if enabled and available (set ENABLE_YOLO=false on 512MB hosts like Render Free)
 YOLO_AVAILABLE = False
 yolo_model = None
+ENABLE_YOLO = os.environ.get("ENABLE_YOLO", "true").lower() == "true"
 
-try:
-    from ultralytics import YOLO
-    # Load lightweight Nano model (will auto-download yolov8n.pt if not present)
-    yolo_model = YOLO("yolov8n.pt")
-    YOLO_AVAILABLE = True
-    logger.info("YOLOv8 model loaded successfully.")
-except Exception as e:
-    logger.warning(f"Could not load YOLOv8 (using fallback simulated YOLO): {e}")
+if ENABLE_YOLO:
+    try:
+        from ultralytics import YOLO
+        # Load lightweight Nano model (will auto-download yolov8n.pt if not present)
+        yolo_model = YOLO("yolov8n.pt")
+        YOLO_AVAILABLE = True
+        logger.info("YOLOv8 model loaded successfully.")
+    except Exception as e:
+        logger.warning(f"Could not load YOLOv8 (using fallback Haar/SIFT mode): {e}")
+else:
+    logger.info("ENABLE_YOLO=false: running in lightweight OpenCV Haar + SIFT mode.")
 
 # Global references feature store
 # key: target_id, value: list of numpy arrays (descriptors)
