@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { assetUrl } from '../config';
 
 export default function TargetManager({ targets, onAddTarget, onDeleteTarget }) {
   const [label, setLabel] = useState('');
@@ -195,7 +196,7 @@ export default function TargetManager({ targets, onAddTarget, onDeleteTarget }) 
                     <div className="flex gap-3 items-start">
                       {primaryImage ? (
                         <img
-                          src={`http://localhost:8000/${primaryImage}`}
+                          src={assetUrl(primaryImage)}
                           alt={target.label}
                           className="w-14 h-14 rounded object-cover border border-[var(--border)] shrink-0 bg-slate-800"
                           onError={(e) => { e.target.style.display = 'none'; }}

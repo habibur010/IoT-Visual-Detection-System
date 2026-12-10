@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE_URL, WS_BASE_URL, assetUrl } from '../config';
 
 export default function LiveMonitor({ cameras, liveStreams, alerts, targets = [], setTab }) {
   const [selectedCam, setSelectedCam] = useState('');
@@ -31,7 +32,7 @@ export default function LiveMonitor({ cameras, liveStreams, alerts, targets = []
       if (feature === 'tamper_blackout') setIsSimulatingCover(prev => !prev);
       if (feature === 'tamper_shake') setIsSimulatingShake(prev => !prev);
 
-      await fetch(`http://localhost:8000/api/cameras/${activeCam.id}/toggle`, {
+      await fetch(`${API_BASE_URL}/api/cameras/${activeCam.id}/toggle`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ feature })
@@ -205,7 +206,7 @@ export default function LiveMonitor({ cameras, liveStreams, alerts, targets = []
               <div className="p-3.5 rounded-lg bg-[var(--bg-muted)] border border-[var(--border)]">
                 <span className="text-[10px] text-[var(--text-sub)] uppercase block">Protocol</span>
                 <span className="font-semibold text-[var(--text-main)]">
-                  WebSocket (ws://)
+                  WebSocket ({WS_BASE_URL.startsWith('wss://') ? 'wss://' : 'ws://'})
                 </span>
               </div>
 
@@ -268,7 +269,7 @@ export default function LiveMonitor({ cameras, liveStreams, alerts, targets = []
                     <div className="flex items-center gap-3 min-w-0">
                       {alert.snapshot_path ? (
                         <img 
-                          src={`http://localhost:8000/${alert.snapshot_path}`}
+                          src={assetUrl(alert.snapshot_path)}
                           alt="Detection"
                           className="w-11 h-11 rounded object-cover border border-[var(--border)] shrink-0 bg-slate-800"
                           onError={(e) => { e.target.style.display = 'none'; }}

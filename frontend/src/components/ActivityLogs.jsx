@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { assetUrl } from '../config';
 
 export default function ActivityLogs({ alerts, targets, onTestWebhook }) {
   const [filterType, setFilterType] = useState('all');
@@ -136,12 +137,12 @@ export default function ActivityLogs({ alerts, targets, onTestWebhook }) {
                       <td className="py-2.5 px-3.5">
                         {alert.snapshot_path ? (
                           <button
-                            onClick={() => setLightboxImg(`http://localhost:8000/${alert.snapshot_path}`)}
+                            onClick={() => setLightboxImg(assetUrl(alert.snapshot_path))}
                             className="w-10 h-10 rounded overflow-hidden border border-[var(--border)] block cursor-pointer bg-slate-800"
                             title="Click to view image"
                           >
                             <img 
-                              src={`http://localhost:8000/${alert.snapshot_path}`}
+                              src={assetUrl(alert.snapshot_path)}
                               alt="Crop"
                               className="w-full h-full object-cover"
                               onError={(e) => { e.target.style.display = 'none'; }}

@@ -38,6 +38,7 @@ export_slide_images.ps1
 # Environment files & secrets
 .env
 .env.*
+!.env.example
 
 # Logs, OS, and IDE files
 *.log

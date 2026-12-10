@@ -86,6 +86,7 @@ manager = ConnectionManager()
 # Static directories mounting
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UPLOADS_DIR = os.path.join(BASE_DIR, "uploads")
+os.makedirs(UPLOADS_DIR, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=UPLOADS_DIR), name="uploads")
 app.mount("/backend/uploads", StaticFiles(directory=UPLOADS_DIR), name="backend_uploads")
 
@@ -109,6 +110,18 @@ def resolve_upload_path(path: str) -> str:
 async def startup_event():
     # Pre-train all targets existing in database
     init_trained_targets()
+
+@app.get("/")
+async def root():
+    return {
+        "status": "ok",
+        "service": "Smart IoT-Based Visual Detection System Server",
+        "docs": "/docs"
+    }
+
+@app.get("/health")
+async def health():
+    return {"status": "healthy"}
 
 # REST Endpoints
 @app.get("/api/cameras")

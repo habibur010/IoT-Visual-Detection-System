@@ -5,6 +5,7 @@ import ActiveLearningReview from './components/ActiveLearningReview';
 import TargetManager from './components/TargetManager';
 import ActivityLogs from './components/ActivityLogs';
 import SettingsView from './components/SettingsView';
+import { API_BASE_URL, WS_BASE_URL } from './config';
 
 // Reusable Audio synthesizer for alerts with AudioContext unlock support
 let sharedAudioContext = null;
@@ -110,16 +111,16 @@ export default function App() {
 
   const fetchData = async () => {
     try {
-      const camsRes = await fetch('http://localhost:8000/api/cameras');
+      const camsRes = await fetch(`${API_BASE_URL}/api/cameras`);
       setCameras(await camsRes.json());
 
-      const tgtsRes = await fetch('http://localhost:8000/api/targets');
+      const tgtsRes = await fetch(`${API_BASE_URL}/api/targets`);
       setTargets(await tgtsRes.json());
 
-      const alertsRes = await fetch('http://localhost:8000/api/alerts');
+      const alertsRes = await fetch(`${API_BASE_URL}/api/alerts`);
       setAlerts(await alertsRes.json());
 
-      const settingsRes = await fetch('http://localhost:8000/api/settings');
+      const settingsRes = await fetch(`${API_BASE_URL}/api/settings`);
       setSettings(await settingsRes.json());
     } catch (e) {
       console.error('Error fetching data from gateway:', e);
@@ -135,7 +136,7 @@ export default function App() {
   }, []);
 
   const connectWebSocket = () => {
-    const ws = new WebSocket('ws://localhost:8000/ws/dashboard');
+    const ws = new WebSocket(`${WS_BASE_URL}/ws/dashboard`);
     wsRef.current = ws;
 
     ws.onopen = () => {
@@ -185,7 +186,7 @@ export default function App() {
   };
 
   const handleAddTarget = async (formData) => {
-    const res = await fetch('http://localhost:8000/api/targets', {
+    const res = await fetch(`${API_BASE_URL}/api/targets`, {
       method: 'POST',
       body: formData
     });
@@ -198,7 +199,7 @@ export default function App() {
 
   const handleDeleteTarget = async (targetId) => {
     if (confirm('Delete this target profile and remove its keypoint features?')) {
-      await fetch(`http://localhost:8000/api/targets/${targetId}`, {
+      await fetch(`${API_BASE_URL}/api/targets/${targetId}`, {
         method: 'DELETE'
       });
       await fetchData();
@@ -206,7 +207,7 @@ export default function App() {
   };
 
   const handleAlertAction = async (alertId, actionStatus) => {
-    await fetch(`http://localhost:8000/api/alerts/${alertId}/action`, {
+    await fetch(`${API_BASE_URL}/api/alerts/${alertId}/action`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status: actionStatus })
@@ -215,12 +216,12 @@ export default function App() {
   };
 
   const handleTestWebhook = async () => {
-    const res = await fetch('http://localhost:8000/api/test-webhook', { method: 'POST' });
+    const res = await fetch(`${API_BASE_URL}/api/test-webhook`, { method: 'POST' });
     if (!res.ok) throw new Error('Could not trigger test webhook');
   };
 
   const handleSaveSettings = async (updatedSettings) => {
-    const res = await fetch('http://localhost:8000/api/settings', {
+    const res = await fetch(`${API_BASE_URL}/api/settings`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(updatedSettings)

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Target, Upload, Trash2, Check, X, ShieldQuestion, BrainCircuit, Sparkles, Sliders, Image as ImageIcon, Layers } from 'lucide-react';
+import { assetUrl } from '../config';
 
 export default function ReferenceManager({ targets, alerts, onAddTarget, onDeleteTarget, onAlertAction }) {
   const [label, setLabel] = useState('');
@@ -215,7 +216,7 @@ export default function ReferenceManager({ targets, alerts, onAddTarget, onDelet
 
                 <div className="aspect-video w-full rounded-2xl overflow-hidden border border-white/10 relative bg-black/40">
                   <img 
-                    src={`http://localhost:8000/${alert.snapshot_path}`} 
+                    src={assetUrl(alert.snapshot_path)} 
                     alt="Uncertain Frame" 
                     className="w-full h-full object-cover"
                   />
@@ -269,7 +270,7 @@ export default function ReferenceManager({ targets, alerts, onAddTarget, onDelet
               <div key={target.id} className="flex items-center gap-4 bg-slate-900/70 p-4 rounded-2xl border border-indigo-500/15 group hover:border-cyan-500/40 transition-all shadow-md">
                 {target.reference_images?.[0] ? (
                   <img 
-                    src={`http://localhost:8000/${target.reference_images[0]}`} 
+                    src={assetUrl(target.reference_images[0])} 
                     alt={target.label} 
                     className="w-14 h-14 rounded-xl object-cover border border-white/10 shrink-0"
                   />

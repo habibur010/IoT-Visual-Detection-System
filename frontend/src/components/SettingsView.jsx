@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { API_BASE_URL } from '../config';
 
 export default function SettingsView({ settings, onSave }) {
   const [discord, setDiscord] = useState(settings.discord_webhook_url || '');
@@ -159,7 +160,7 @@ export default function SettingsView({ settings, onSave }) {
           <div className="space-y-2 text-xs">
             <div className="p-2.5 rounded bg-[var(--bg-muted)] border border-[var(--border)]">
               <span className="text-[10px] text-[var(--text-sub)] uppercase block">API Host</span>
-              <span className="font-mono text-[var(--text-main)]">http://127.0.0.1:8000</span>
+              <span className="font-mono text-[var(--text-main)]">{API_BASE_URL}</span>
             </div>
 
             <div className="p-2.5 rounded bg-[var(--bg-muted)] border border-[var(--border)]">

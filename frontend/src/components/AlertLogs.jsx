@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ShieldAlert, Calendar, Camera, Send, Eye, Filter, CheckCircle2, ShieldCheck, Search, X } from 'lucide-react';
+import { assetUrl } from '../config';
 
 export default function AlertLogs({ alerts, targets, onTestWebhook }) {
   const [filterTarget, setFilterTarget] = useState('all');
@@ -113,7 +114,7 @@ export default function AlertLogs({ alerts, targets, onTestWebhook }) {
               <div className="aspect-video bg-slate-950 relative overflow-hidden border-b border-color">
                 {alert.snapshot_path ? (
                   <img 
-                    src={`http://localhost:8000/${alert.snapshot_path}`} 
+                    src={assetUrl(alert.snapshot_path)} 
                     alt="Alert Snapshot" 
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -225,7 +226,7 @@ export default function AlertLogs({ alerts, targets, onTestWebhook }) {
 
             <div className="aspect-video w-full rounded-2xl overflow-hidden border border-white/10 bg-black relative">
               <img 
-                src={`http://localhost:8000/${activeLightbox.snapshot_path}`} 
+                src={assetUrl(activeLightbox.snapshot_path)} 
                 alt="High-Res Inspection" 
                 className="w-full h-full object-contain"
               />

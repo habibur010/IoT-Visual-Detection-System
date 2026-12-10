@@ -1,5 +1,6 @@
 import React from 'react';
 import { Camera, ShieldAlert, Cpu, AlertOctagon, Radio, ArrowUpRight, Zap, CheckCircle2, SlidersHorizontal, Activity } from 'lucide-react';
+import { WS_BASE_URL, assetUrl } from '../config';
 
 export default function Dashboard({ cameras, targets, alerts, isConnected, setTab }) {
   const onlineCams = cameras.filter(c => c.status === 'Online').length;
@@ -62,7 +63,7 @@ export default function Dashboard({ cameras, targets, alerts, isConnected, setTa
               <span className={`w-2.5 h-2.5 rounded-full ${isConnected ? 'bg-emerald-500 pulse-green' : 'bg-rose-500 pulse-red'}`} />
               {isConnected ? 'WebSocket Online' : 'Connecting...'}
             </div>
-            <p className="text-[10px] text-muted font-mono mt-0.5">ws://127.0.0.1:8000/ws/dashboard</p>
+            <p className="text-[10px] text-muted font-mono mt-0.5">{WS_BASE_URL}/ws/dashboard</p>
           </div>
         </div>
 
@@ -238,7 +239,7 @@ export default function Dashboard({ cameras, targets, alerts, isConnected, setTa
                 >
                   {alert.snapshot_path ? (
                     <img
-                      src={`http://localhost:8000/${alert.snapshot_path}`}
+                      src={assetUrl(alert.snapshot_path)}
                       alt="Detection Snapshot"
                       className="w-16 h-16 object-cover rounded-xl border border-white/10 shadow-lg shrink-0 mx-auto sm:mx-0"
                     />

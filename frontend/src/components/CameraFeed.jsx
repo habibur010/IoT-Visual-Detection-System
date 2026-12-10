@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Camera, Signal, AlertTriangle, Cpu, Eye, Activity, ShieldCheck, Key, Zap } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 export default function CameraFeed({ cameras, liveStreams, alerts }) {
   const [selectedCam, setSelectedCam] = useState('');
@@ -8,7 +9,7 @@ export default function CameraFeed({ cameras, liveStreams, alerts }) {
   const handleToggleFeature = async (feature) => {
     if (!selectedCam) return;
     try {
-      const res = await fetch(`http://localhost:8000/api/cameras/${selectedCam}/toggle`, {
+      const res = await fetch(`${API_BASE_URL}/api/cameras/${selectedCam}/toggle`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ feature })

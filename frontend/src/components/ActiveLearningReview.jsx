@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { assetUrl } from '../config';
 
 export default function ActiveLearningReview({ alerts, targets, onAlertAction }) {
   const [actionLoadingId, setActionLoadingId] = useState(null);
@@ -70,7 +71,7 @@ export default function ActiveLearningReview({ alerts, targets, onAlertAction })
                 <div className="flex gap-3.5 items-start">
                   {alert.snapshot_path ? (
                     <img 
-                      src={`http://localhost:8000/${alert.snapshot_path}`}
+                      src={assetUrl(alert.snapshot_path)}
                       alt="Candidate"
                       className="w-20 h-20 rounded object-cover border border-[var(--border)] shrink-0 bg-slate-800"
                     />

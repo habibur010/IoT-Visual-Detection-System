@@ -11,7 +11,7 @@ import os
 from datetime import datetime
 
 # Connection config
-SERVER_WS_URL = "ws://localhost:8000/ws/stream/"
+DEFAULT_SERVER_WS_URL = os.environ.get("SERVER_WS_URL", "ws://localhost:8000/ws/stream/")
 DEFAULT_CAM_ID = "cam_sim_01"
 DEFAULT_SECRET_KEY = "secret_key_sim_01"
 
@@ -25,7 +25,18 @@ show_simulated_face = False
 tamper_blackout = False
 tamper_shake = False
 
-async def stream_camera(camera_id, secret_key, force_synthetic=False):
+def build_stream_url(server_url: str, camera_id: str) -> str:
+    """Normalize HTTP/WS base URL and append /ws/stream/<camera_id>."""
+    base = server_url.strip().rstrip("/")
+    if base.startswith("https://"):
+        base = "wss://" + base[len("https://"):]
+    elif base.startswith("http://"):
+        base = "ws://" + base[len("http://"):]
+    if not base.endswith("/ws/stream"):
+        base = f"{base}/ws/stream"
+    return f"{base}/{camera_id}"
+
+async def stream_camera(camera_id, secret_key, force_synthetic=False, server_ws_url=DEFAULT_SERVER_WS_URL):
     global fps, quality, mode, show_simulated_face, tamper_blackout, tamper_shake
     
     # Try opening webcam if not forced synthetic
@@ -41,7 +52,7 @@ async def stream_camera(camera_id, secret_key, force_synthetic=False):
         else:
             print("[+] Webcam connected successfully.")
     
-    url = f"{SERVER_WS_URL}{camera_id}"
+    url = build_stream_url(server_ws_url, camera_id)
     print(f"[*] Connecting to central server WebSocket: {url}")
     
     while True:
@@ -256,17 +267,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="=== SMART IOT-BASED VISUAL DETECTION CLIENT ===")
     parser.add_argument("camera_id", nargs="?", default=DEFAULT_CAM_ID, help="Camera ID")
     parser.add_argument("secret_key", nargs="?", default=DEFAULT_SECRET_KEY, help="Secret Key")
+    parser.add_argument("--server", default=DEFAULT_SERVER_WS_URL, help="Backend base or WebSocket URL (e.g. wss://<space>.hf.space/ws/stream/)")
     parser.add_argument("--synthetic", action="store_true", help="Force synthetic streaming mode, bypassing webcam")
     args = parser.parse_args()
     
     print(f"=== SMART IOT-BASED VISUAL DETECTION CLIENT ===")
     print(f"Camera ID: {args.camera_id}")
     print(f"Secret key: {args.secret_key}")
+    print(f"Server URL: {args.server}")
     if args.synthetic:
         print("Mode: FORCED SYNTHETIC")
     
     # Run event loop
     try:
-        asyncio.run(stream_camera(args.camera_id, args.secret_key, args.synthetic))
+        asyncio.run(stream_camera(args.camera_id, args.secret_key, args.synthetic, args.server))
     except KeyboardInterrupt:
         print("\n[*] Closed by user.")
