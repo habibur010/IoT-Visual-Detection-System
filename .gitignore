@@ -1,0 +1,47 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Node & frontend build artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+
+# Model weights (auto-downloaded by Ultralytics at runtime)
+*.pt
+
+# Runtime state, generated detections, and personal reference uploads
+backend/uploads/
+backend/db.json
+
+# Thesis / viva generation scripts, figures, scratch, and Office files
+scratch/
+paper_figures/
+build_majdoc_style_thesis.py
+build_viva_qa_pdf.py
+generate_final_viva_materials.py
+update_presentation.py
+adjust_to_65_pages.py
+export_presentation_pdf.ps1
+export_slide_images.ps1
+*.docx
+*.pptx
+*.pdf
+~$*
+
+# Environment files & secrets
+.env
+.env.*
+
+# Logs, OS, and IDE files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
