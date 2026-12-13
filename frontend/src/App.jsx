@@ -82,7 +82,7 @@ export default function App() {
     return saved !== null ? saved === 'true' : true;
   });
   const soundEnabledRef = useRef(soundEnabled);
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+  const [theme, setTheme] = useState(() => localStorage.getItem('ui_theme') || 'light');
 
   const wsRef = useRef(null);
 
@@ -106,7 +106,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
+    localStorage.setItem('ui_theme', theme);
   }, [theme]);
 
   const fetchData = async () => {
